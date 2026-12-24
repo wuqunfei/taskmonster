@@ -31,37 +31,34 @@ and implementation plans, all stored on **GitHub Issues**.
 ## 🧭 The flow at a glance
 
 ```mermaid
-flowchart TD
-  subgraph ROW1["1️⃣ Define the work"]
-    direction LR
-    A(["💡 Idea"]) --> B["📄 /tm-prd<br/>1-page PRD"] --> C["📝 /tm-story<br/>GitHub issues"] --> D["🔗 /tm-deps<br/>blocked-by"]
-  end
-  subgraph ROW2["2️⃣ Prepare and build"]
-    direction LR
-    E["⚖️ /tm-analysis<br/>Priority + Effort"] --> F["🛠️ /tm-plan<br/>PLAN, API, MOCK"] --> G["🎯 /tm-next<br/>what to start"] --> H(["👩‍💻 Build"])
-  end
-  ROW1 --> ROW2
+flowchart LR
+  A(["💡 Idea"]) --> B["📄 /tm-prd<br/>1-page PRD"]
+  B --> C["📝 /tm-story<br/>GitHub issues"]
+  C --> D["🔗 /tm-deps<br/>blocked-by"]
+  D --> E["⚖️ /tm-analysis<br/>Priority + Effort"]
+  E --> F["🛠️ /tm-plan<br/>PLAN, API, MOCK"]
+  F --> G["🎯 /tm-next<br/>what to start"]
+  G --> H(["👩‍💻 Build"])
+
+  L["📋 /tm-list<br/>any time, read-only"] -.-> C
+  F -. "new blocker found" .-> D
+  F -. "more accurate effort" .-> E
+  C -. "edit a story" .-> C
+  B -. "revise or cancel" .-> B
+
   classDef biz fill:#dbeafe,stroke:#3b82f6,color:#111827
   classDef order fill:#fef3c7,stroke:#d97706,color:#111827
   classDef tech fill:#dcfce7,stroke:#16a34a,color:#111827
   classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
   class B,C biz
-  class D,E,G order
+  class D,E,G,L order
   class F tech
   class A,H endpoint
-  style ROW1 fill:#f9fafb,stroke:#d1d5db,color:#111827
-  style ROW2 fill:#f9fafb,stroke:#d1d5db,color:#111827
 ```
 
-Order is a suggestion, not a rule. `/tm-list` can be run at any time. These are the loops
-you will actually use:
-
-| 🔄 Loop | When |
-|---|---|
-| `/tm-prd` again | Revise the PRD, add a milestone, or cancel a story |
-| `/tm-story` again | Edit a story, or split one that grew too big |
-| `/tm-plan` → `/tm-deps` | The plan found a blocker nobody had recorded |
-| `/tm-plan` → `/tm-analysis` | With a plan, Effort can be judged more accurately |
+Order is a suggestion, not a rule. Solid arrows are the first pass; dotted arrows are
+the loops you will actually use: revise the PRD, edit a story, re-run `/tm-deps` and
+`/tm-analysis` after planning. Colors: 🟦 business, 🟨 ordering, 🟩 technical.
 
 👉 **Every skill with its updates and edge cases:** [docs/skills-flow.md](docs/skills-flow.md)
 
