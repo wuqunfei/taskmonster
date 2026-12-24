@@ -61,27 +61,21 @@ plan worse, not better.
 ```mermaid
 flowchart LR
   subgraph BIZ["🧑‍💼 BUSINESS: what and why"]
-    direction TB
-    PRD["📄 /tm-prd<br/>problem, metric, scope"]
-    STORY["📝 /tm-story<br/>who, benefit, Given/When/Then"]
-    PRD --> STORY
+    PRD["📄 /tm-prd<br/>problem, metric, scope"] --> STORY["📝 /tm-story<br/>who, benefit,<br/>Given/When/Then"]
   end
   subgraph ORDER["🧭 ORDER: when"]
-    direction TB
-    DEPS["🔗 /tm-deps<br/>what blocks what"]
-    ANA["⚖️ /tm-analysis<br/>Priority, Effort"]
-    NEXT["🎯 /tm-next<br/>what to start"]
-    DEPS --> ANA --> NEXT
+    DEPS["🔗 /tm-deps<br/>what blocks what"] --> ANA["⚖️ /tm-analysis<br/>Priority, Effort"] --> NEXT["🎯 /tm-next<br/>what to start"]
   end
   subgraph TECH["🤖 TECHNICAL: how"]
-    direction TB
-    PLAN["🛠️ /tm-plan<br/>approach, design, API, mock, tests"]
+    PLAN["🛠️ /tm-plan<br/>approach, design,<br/>API, mock, tests"]
   end
-  BIZ -->|"requirements only"| ORDER
-  ORDER --> TECH
-  TECH -. "found a blocker or a too-big story" .-> ORDER
-  TECH -. "story unclear" .-> BIZ
+  STORY -->|"requirements only"| DEPS
+  NEXT --> PLAN
 ```
+
+Feedback goes backwards only through you: a plan that finds a blocker or a too-big story
+sends you to `/tm-deps` or `/tm-story`, and an unclear story is fixed in `/tm-story`
+before it is planned again.
 
 | Layer | Skills | ✅ Contains | 🚫 Never contains |
 |---|---|---|---|
@@ -109,12 +103,34 @@ flowchart TD
   class SUB future
 ```
 
-| Artifact | When | Format |
+| Artifact | When | Stored on GitHub as |
 |---|---|---|
-| `PLAN_<id>.md` | Always | Markdown |
-| `DESIGN_<name>.md` | Approach needs more than the plan should carry | Markdown |
-| `API_<name>.<ext>` | The story adds or changes an interface | `.yaml`, `.json`, `.rs`, … |
-| `MOCK_<name>.html` | The story has a user interface | One static, self-contained HTML page |
+| `PLAN_<id>.md` | Always | `plan` (Markdown plan) |
+| `DESIGN_<name>.md` | Approach needs more than the plan should carry | `generic` (Markdown document) |
+| `API_<name>.<ext>` | The story adds or changes an interface | `generic`: a one-line description, then the file in one fenced code block |
+| `MOCK_<name>.html` | The story has a user interface | `embedded_html`: one static, self-contained page |
+
+### 🆕 GitHub issue artifacts: what is supported
+
+taskmonster stores plans on GitHub's [issue artifacts](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/using-artifacts-with-issues)
+feature (announced in the [October 2026 changelog](https://blog.github.com/changelog/2026-10-28-issue-artifacts-are-now-in-public-preview/);
+public preview, so details may change). GitHub supports four artifact types:
+
+| Type | Content | Used by taskmonster for |
+|---|---|---|
+| `generic` | Markdown document (images and videos can be attached) | `DESIGN`, `API` |
+| `plan` | Markdown implementation plan | `PLAN` |
+| `embedded_html` | A self-contained HTML file | `MOCK` |
+| `link` | A named link to something elsewhere (Slack thread, prototype) | not used yet |
+
+- 🕘 Every edit creates a new version, so plans keep their history. Deleting an artifact
+  deletes its history, and taskmonster never deletes one unless you ask.
+- 🔒 HTML previews run in a restricted sandbox, so a `MOCK` is a static page: inline CSS,
+  no scripts, no external requests.
+- 🧾 API contracts are not a native file type. They are kept as a fenced code block
+  inside a `generic` artifact, whatever the language (`yaml`, `json`, `rust`, …).
+- 💻 Command line: `gh issue artifact create | edit | list | view | download | delete`
+  (GitHub CLI 2.103.0 or later). The REST API and the GitHub MCP server work too.
 
 🧪 **MVP scope:** one story, one plan, a few artifacts. No sub-tasks yet; we may add them
 per story later, and for now we keep it simple.
