@@ -3,7 +3,7 @@
 How the seven skills fit together, what each one does when something is already there
 (update), and what it does when something is wrong (edge case).
 
-Legend: 🟢 happy path · 🔄 update · ⚠️ edge case · 🛑 stop and tell you why
+Legend: 🟥 stop and tell you why · 🟨 edge case · 🟦 update · 🟩 write · 🟪 decision · ⬜ start or end
 
 ## 1. The whole pipeline
 
@@ -26,6 +26,13 @@ flowchart TD
   deps -. "🔄 unblocking changed" .-> analysis
   next -. "⚠️ blocker cancelled" .-> deps
   next -. "⚠️ story has no plan" .-> plan
+  classDef stop fill:#fee2e2,stroke:#dc2626,color:#111827
+  classDef edge fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef write fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef upd fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
+  classDef dec fill:#ede9fe,stroke:#7c3aed,color:#111827
+  class idea,build endpoint
 ```
 
 ## 2. One diagram per skill
@@ -56,6 +63,18 @@ flowchart TD
   cancel -- "yes" --> strike["⚠️ Strike through the row, keep the ID,<br/>tell you its issue is still open"]
   cancel -- "no" --> done(["➡️ Next: /tm-story"])
   strike --> done
+  classDef stop fill:#fee2e2,stroke:#dc2626,color:#111827
+  classDef edge fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef write fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef upd fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
+  classDef dec fill:#ede9fe,stroke:#7c3aed,color:#111827
+  class stop1,stop2 stop
+  class challenge,strike edge
+  class write write
+  class revise upd
+  class s,done endpoint
+  class proj,repo,access,exists,weak,approve,cancel dec
 ```
 
 ### 📝 /tm-story: index rows to GitHub issues
@@ -84,6 +103,18 @@ flowchart TD
   create --> types{"Owner has issue types?"}
   types -- "no" --> label["⚠️ Use type:feature label"] --> out
   types -- "yes" --> out(["➡️ PRD links filled. Next: /tm-deps"])
+  classDef stop fill:#fee2e2,stroke:#dc2626,color:#111827
+  classDef edge fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef write fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef upd fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
+  classDef dec fill:#ede9fe,stroke:#7c3aed,color:#111827
+  class stop stop
+  class split,challenge,warn,label edge
+  class create write
+  class upd upd
+  class s,out endpoint
+  class pre,pick,big,cover,confirm,started,types dec
 ```
 
 ### 🔗 /tm-deps: what blocks what
@@ -106,6 +137,17 @@ flowchart TD
   ok -- "yes" --> write["✍️ blocked-by + reason comment on GitHub,<br/>remove only what you agreed to"]
   write --> prdcopy["🔄 Refresh PRD columns and Dependencies graph"]
   prdcopy --> out(["➡️ Next: re-run /tm-analysis"])
+  classDef stop fill:#fee2e2,stroke:#dc2626,color:#111827
+  classDef edge fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef write fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef upd fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
+  classDef dec fill:#ede9fe,stroke:#7c3aed,color:#111827
+  class notdep,cyc,inv edge
+  class write write
+  class stale,prdcopy upd
+  class s,end0,out endpoint
+  class check,ok dec
 ```
 
 Closed stories are shown in the graph but never modified. Links people added by hand are
@@ -138,6 +180,17 @@ flowchart TD
   urg -- "yes" --> flag["⚠️ Priority stopped discriminating, ask"]
   urg -- "no" --> out(["➡️ Next: /tm-plan"])
   flag --> out
+  classDef stop fill:#fee2e2,stroke:#dc2626,color:#111827
+  classDef edge fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef write fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef upd fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
+  classDef dec fill:#ede9fe,stroke:#7c3aed,color:#111827
+  class low,sug,flag edge
+  class write write
+  class all upd
+  class s,show,out endpoint
+  class scope,noplan,unsure,dry,hi,urg dec
 ```
 
 Effort never changes Priority. Closed, `Not planned` and `Duplicate` stories are skipped.
@@ -168,6 +221,18 @@ flowchart TD
   had -- "no" --> w
   re --> w["✍️ Write artifacts, Backlog to Todo only"]
   w --> out(["➡️ Next: /tm-analysis, /tm-next"])
+  classDef stop fill:#fee2e2,stroke:#dc2626,color:#111827
+  classDef edge fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef write fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef upd fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
+  classDef dec fill:#ede9fe,stroke:#7c3aed,color:#111827
+  class stop,halt stop
+  class adv,split,risk edge
+  class w write
+  class re upd
+  class s,out endpoint
+  class pre,blk,conflict,big,needs,ok,had dec
 ```
 
 ### 📋 /tm-list and 🎯 /tm-next: read-only
@@ -195,6 +260,15 @@ flowchart TD
   miss -- "yes" --> cav["⚠️ Still recommend, state the weaker basis"]
   miss -- "no" --> nend(["Done"])
   cav --> nend
+  classDef stop fill:#fee2e2,stroke:#dc2626,color:#111827
+  classDef edge fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef write fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef upd fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
+  classDef dec fill:#ede9fe,stroke:#7c3aed,color:#111827
+  class note,att,dont,unk,cav edge
+  class l,lend,n,nend endpoint
+  class drift,cancelled,conf,miss dec
 ```
 
 ## 3. Edge cases at a glance

@@ -40,6 +40,14 @@ flowchart LR
   F -. "more accurate effort" .-> E
   C -. "edit a story" .-> C
   B -. "revise or cancel" .-> B
+  classDef biz fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef order fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef tech fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
+  class B,C biz
+  class D,E,G,L order
+  class F tech
+  class A,H endpoint
 ```
 
 Order is a suggestion, not a rule. Solid arrows are the first pass; dotted arrows are
@@ -71,6 +79,16 @@ flowchart LR
   end
   STORY -->|"requirements only"| DEPS
   NEXT --> PLAN
+  classDef biz fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef order fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef tech fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef endpoint fill:#e5e7eb,stroke:#6b7280,color:#111827
+  class PRD,STORY biz
+  class DEPS,ANA,NEXT order
+  class PLAN tech
+  style BIZ fill:#eff6ff,stroke:#3b82f6,color:#111827
+  style ORDER fill:#fffbeb,stroke:#d97706,color:#111827
+  style TECH fill:#f0fdf4,stroke:#16a34a,color:#111827
 ```
 
 Feedback goes backwards only through you: a plan that finds a blocker or a too-big story
@@ -99,7 +117,17 @@ flowchart TD
   ISSUE --> API["🔌 API_REST.yaml<br/>request and reply contract<br/>when an interface changes"]
   ISSUE --> MOCK["🖼️ MOCK_sign-up.html<br/>static page of the screen<br/>when there is a UI"]
   ISSUE -.-> SUB["🔮 Sub-tasks<br/>future, not in the MVP"]
+  classDef story fill:#dbeafe,stroke:#3b82f6,color:#111827
+  classDef plan fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef design fill:#ede9fe,stroke:#7c3aed,color:#111827
+  classDef api fill:#fef3c7,stroke:#d97706,color:#111827
+  classDef mock fill:#fce7f3,stroke:#db2777,color:#111827
   classDef future stroke-dasharray: 4 3,fill:#f3f4f6,stroke:#9ca3af,color:#6b7280
+  class ISSUE story
+  class PLAN plan
+  class DESIGN design
+  class API api
+  class MOCK mock
   class SUB future
 ```
 
