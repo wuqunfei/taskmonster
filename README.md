@@ -122,6 +122,16 @@ graph LR
   classDef done fill:#bbf7d0,stroke:#15803d,color:#111827
 ```
 
+## 📚 Why it works
+
+| 😩 Problem | 💡 Idea behind the fix | 🔗 Read more |
+|---|---|---|
+| Ideas live in chats and docs nobody updates | **Docs-as-code**: the PRD is one Markdown file in the repo, reviewed like code. Docs kept apart from the work drift and go stale. | [Sourcegraph](https://sourcegraph.com/blog/documentation-as-code), [Slite](https://slite.com/learn/docs-as-code) |
+| Two copies disagree | **Single source of truth**: status, priority and dependencies live on GitHub. The PRD holds a backup copy, and GitHub wins. | DRY principle, *The Pragmatic Programmer* |
+| Heavy specs nobody reads | **Just enough documentation**: a 1-page PRD, in the spirit of "working software over comprehensive documentation". | [Agile Manifesto](https://agilemanifesto.org/) |
+| "User can log in" and nothing else | **Given / When / Then**: state the start, the action and an observable result, so a story can be tested. | [Martin Fowler](https://martinfowler.com/bliki/GivenWhenThen.html), [Gherkin reference](https://cucumber.io/docs/gherkin/reference/) |
+| Stories too big or untestable | **INVEST**: good stories are small and testable. `/tm-story` asks for edge cases and proposes a split when a story grows. | [Bill Wake](https://xp123.com/invest-in-good-stories-and-smart-tasks/), [Mike Cohn](https://www.mountaingoatsoftware.com/agile/user-stories) |
+
 ## 🧠 Good to know
 
 - 🏠 **GitHub is the source of truth.** The repo holds one file, `docs/PRD.md`. Stories,
