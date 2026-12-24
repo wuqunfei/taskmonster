@@ -1,0 +1,18 @@
+{
+  "name": "taskmonster",
+  "owner": {
+    "name": "Qunfei Wu",
+    "url": "https://github.com/wuqunfei"
+  },
+  "description": "taskmonster: project-management skills (/tm-prd, /tm-story, /tm-deps, /tm-analysis, /tm-plan, /tm-list, /tm-next) from idea to a dependency-aware GitHub backlog.",
+  "plugins": [
+    {
+      "name": "taskmonster",
+      "source": "./plugins/taskmonster",
+      "description": "Project-management skills that take work from idea to PRD, user stories, dependencies, priority and effort, plans and a ready-to-start backlog on GitHub Issues.",
+      "homepage": "https://github.com/wuqunfei/taskmonster",
+      "license": "MIT",
+      "version": "0.4.0"
+    }
+  ]
+}

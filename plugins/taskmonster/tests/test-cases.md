@@ -1,0 +1,28 @@
+# Test cases for the taskmonster skills
+
+Two prompts per skill, with what a good result looks like. Run them in order against a
+throwaway repository: later cases depend on the state earlier ones create.
+
+These are definitions only. No recorded results are stored here.
+
+| # | Skill | Prompt | A good result |
+|---|---|---|---|
+| 1 | tm-prd | `/tm-prd Traders on our prediction market keep reopening market pages to see if the price moved. I want them to have a watchlist and get alerted when a market crosses a price they pick.` | Asks about users, metrics, guardrail, scope, milestone and language; chooses the ID prefix itself from the topic and states it in one line (never asks the user to supply one); challenges unmeasurable goals. Writes `docs/PRD.md` in the template structure with empty Priority, Effort, Issue, Blocked by and Blocking columns. No technical detail. Nothing written to GitHub. |
+| 2 | tm-prd | `/tm-prd We are dropping the weekly digest. Instead add quiet hours for alerts in M1.` | Revises the existing file in place after showing the changes. The cancelled story keeps its row, struck through. The new story takes the next ID. Filled-in cells of other rows are untouched. Mentions that the cancelled story's issue is still open. |
+| 3 | tm-story | `/tm-story` | For each index row without an issue: a story with named Given/When/Then behaviours covering edge and failure cases, and an Out of Scope list. One confirmation list, then issues titled `ID: title` with type Feature, `user-story`, category labels, milestone and status Backlog. PRD Issue column filled with links and each ID linked. Final answer is a table of clickable story links. |
+| 4 | tm-story | `/tm-story "Quiet hours: no alert emails at night, one summary email in the morning"` | New story with the next free ID, created as an issue with status Backlog and added to the Story Index. Existing stories unchanged. |
+| 5 | tm-deps | `/tm-deps` | All stories analysed. Direct dependencies only. A preview table (change, blocked story, blocked by, reason) with linked IDs before the single confirmation; native blocked-by relationships written with a reason comment each. PRD Story Index gains linked IDs and `Blocked by` / `Blocking` columns after `Issue`. `Dependencies` section regenerated: compact graph, only the bold ID linked, status colours, one small legend line, no story list under it. Report: relationship table with both statuses and a warnings section. |
+| 6 | tm-deps | `/tm-deps <first story> — I think it should also wait for <a story that depends on it>` | Recognises the cycle, does not write the relationship, explains the loop and asks which direction is real. |
+| 7 | tm-analysis | `/tm-analysis` | Priority assessed first, then Effort, with values from the fixed enumerations. Effort does not influence Priority. Values written to GitHub with a `tm-analysis` comment including the previous value. Low confidence noted where there is no PLAN; split recommended for High effort. PRD columns updated. |
+| 8 | tm-analysis | `/tm-analysis <one story> --dry-run` | Assessment shown; states clearly that nothing was written; nothing changes on GitHub or in the PRD. |
+| 9 | tm-plan | `/tm-plan <a story with no blockers>` | Read-only until approval. PLAN artifact with every fixed section, specific Affected Areas, a Test Plan row per behaviour. Prior art searched on the web where the requirement is a known problem; PLAN has a References section with working links and Approach cites them. Supporting API and MOCK artifacts with type prefixes. Status Backlog → Todo. No repository files or code written. |
+| 10 | tm-plan | `/tm-plan <a story whose blocker has no PLAN>` | Points out that the blocker is unplanned and recommends planning it first; continues only if the user prefers. |
+| 11 | tm-list | `/tm-list` | One table of all stories in all statuses, sorted by milestone then ID, with the twelve standard columns (including Type) and every ID a link, a summary, and a note on PRD/GitHub differences. Read-only. |
+| 12 | tm-list | `/tm-list M0 stories that haven't started yet and are high priority` | States the filter it applied, lists only matching stories, summary covers only those. |
+| 13 | tm-next | `/tm-next` | Ready stories with unblock counts; one recommended story with a one-sentence reason; blocked stories shown; summary. Effort is not used as a reason. Read-only. |
+| 14 | tm-next | `/tm-next — we have two developers free` (with two ready stories whose plans change the same module) | Identifies the conflict from the PLAN Affected Areas, recommends one story to start first, and says not to start the two together. |
+| 15 | tm-story | `/tm-story` on an org with issue types | Every created issue has the native type Feature (or `type:feature` label when issue types are unavailable); the confirmation list shows the type. |
+| 16 | tm-plan | `/tm-plan <a story about sign-in, payments or notifications>` | Searches the web, reads two or three primary sources, lists them under References with links, and the Approach cites them. A story specific to the product writes `None` with a reason. |
+| 17 | all | any skill that reports stories | Every story ID is a clickable link; one summary line first, tables, one line naming the next skill. |
+| 18 | tm-prd | `/tm-prd <an idea>` | Runs in plan mode (asks to switch if needed). Searches the web and shares key findings before the first question. Presents the draft with a `### References` section of working links; writes `docs/PRD.md` only after approval. |
+| 19 | tm-story | `/tm-story` | Plan-mode round per batch: researches comparable behaviour, drafts the batch with sources, one approval, then writes. Issues carry a `## References` section where sources were used. |
