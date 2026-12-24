@@ -1,4 +1,19 @@
-# Tooling config for the repository. The plugin itself has no Python dependencies.
+# Dev tooling for the repository, managed with uv (https://docs.astral.sh/uv/).
+# The plugin itself has no Python dependencies and is not a Python package.
+[project]
+name = "taskmonster-dev"
+version = "0.0.0"
+description = "Development tooling for the taskmonster plugin"
+requires-python = ">=3.8"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff==0.17.8"]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
 [tool.ruff]
 target-version = "py38"          # the bundled script supports Python 3.8+
 line-length = 100

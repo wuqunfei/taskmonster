@@ -281,7 +281,8 @@ plugins/taskmonster/                the plugin
 docs/skills-flow.md                 flow diagrams with updates and edge cases
 examples/user-registration/         worked example
 .github/workflows/                  CI, CodeQL and release pipelines
-pyproject.toml, Makefile            ruff config and local commands
+pyproject.toml, uv.lock            uv dev dependencies and ruff config
+scripts/dev.sh                      local commands (lint, test, check)
 ```
 
 ## 🤝 Contributing
@@ -293,14 +294,19 @@ behaviour is in `plugins/taskmonster/tests/test-cases.md`.
 
 ### 🛠️ Develop locally
 
+Python tooling is managed with [uv](https://docs.astral.sh/uv/) (dev dependencies live in
+`pyproject.toml`, pinned in `uv.lock`). The plugin itself needs no Python packages.
+
 ```bash
-make setup    # install ruff (and the pre-commit hook if pre-commit is installed)
-make lint     # ruff check + ruff format --check
-make test     # unit tests for the Python script
-make check    # manifests, skill names, shared copies in sync, install.sh
-make all      # everything CI runs
-make format   # fix what ruff can fix
+scripts/dev.sh setup    # uv sync: install ruff (+ the pre-commit hook if pre-commit is installed)
+scripts/dev.sh lint     # ruff check + ruff format --check
+scripts/dev.sh test     # unit tests for the Python script
+scripts/dev.sh check    # manifests, skill names, shared copies in sync, install.sh
+scripts/dev.sh all      # everything CI runs
+scripts/dev.sh format   # fix what ruff can fix
 ```
+
+Without the wrapper: `uv run ruff check .` and `uv run python -m unittest discover -s plugins/taskmonster/tests`.
 
 ### 🤖 Pipelines (GitHub Actions)
 
@@ -313,7 +319,7 @@ make format   # fix what ruff can fix
 ### 🚀 Release a new version
 
 1. Bump `version` in both `plugins/taskmonster/.claude-plugin/plugin.json` and
-   `.claude-plugin/marketplace.json` (`make check` fails if they differ).
+   `.claude-plugin/marketplace.json` (`scripts/dev.sh check` fails if they differ).
 2. Commit and push to `main`, and wait for CI to pass.
 3. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
 
