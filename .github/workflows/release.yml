@@ -51,7 +51,7 @@ jobs:
           (cd dist && sha256sum "taskmonster-v${VERSION}.zip" > "taskmonster-v${VERSION}.zip.sha256")
           ls -l dist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: taskmonster-dist
           path: dist/*
