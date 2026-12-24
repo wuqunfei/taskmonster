@@ -6,7 +6,7 @@
 #   ./install.sh claude  [--project]   -> ~/.claude/skills   (or ./.claude/skills)
 #
 # --project installs into the current directory's repository instead of your home.
-# Claude Code users can install the .plugin file instead of running this.
+# Claude Code users can instead run: /plugin marketplace add wuqunfei/taskmonster
 set -euo pipefail
 src="$(cd "$(dirname "$0")" && pwd)/skills"
 agent="${1:-}"; scope="${2:-}"
