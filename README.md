@@ -6,7 +6,10 @@
 
 From a rough idea to a ready-to-build backlog, without leaving your coding agent.
 
-`Claude Code` · `Codex CLI` · `Kimi Code` · MIT licence
+![Claude Code](https://img.shields.io/badge/Claude_Code-supported-D97757?logo=claude&logoColor=white)
+![Codex CLI](https://img.shields.io/badge/Codex_CLI-supported-412991?logo=gnometerminal&logoColor=white)
+![Kimi Code](https://img.shields.io/badge/Kimi_Code-supported-1783FF?logo=moonshotai&logoColor=white)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-green?logo=opensourceinitiative&logoColor=white)](LICENSE)
 
 [![CI](https://github.com/wuqunfei/taskmonster/actions/workflows/ci.yml/badge.svg)](https://github.com/wuqunfei/taskmonster/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/wuqunfei/taskmonster/actions/workflows/codeql.yml/badge.svg)](https://github.com/wuqunfei/taskmonster/actions/workflows/codeql.yml)
