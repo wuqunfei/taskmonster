@@ -48,6 +48,77 @@ the loops you will actually use: revise the PRD, edit a story, re-run `/tm-deps`
 
 👉 **Every skill with its updates and edge cases:** [docs/skills-flow.md](docs/skills-flow.md)
 
+## 🚧 Who decides what: business says WHAT, the plan says HOW
+
+> **The PRD and the stories are pure business requirements. No technical detail, ever.**
+> Only `/tm-plan` decides how to build it.
+
+Why: how to build something is best decided late, by a strong AI model that has read the
+code, the constraints in `AGENTS.md` / `CLAUDE.md`, and what the blocking stories already
+designed. Deciding it early, in a PRD or a story, locks in guesses and makes the later
+plan worse, not better.
+
+```mermaid
+flowchart LR
+  subgraph BIZ["🧑‍💼 BUSINESS: what and why"]
+    direction TB
+    PRD["📄 /tm-prd<br/>problem, metric, scope"]
+    STORY["📝 /tm-story<br/>who, benefit, Given/When/Then"]
+    PRD --> STORY
+  end
+  subgraph ORDER["🧭 ORDER: when"]
+    direction TB
+    DEPS["🔗 /tm-deps<br/>what blocks what"]
+    ANA["⚖️ /tm-analysis<br/>Priority, Effort"]
+    NEXT["🎯 /tm-next<br/>what to start"]
+    DEPS --> ANA --> NEXT
+  end
+  subgraph TECH["🤖 TECHNICAL: how"]
+    direction TB
+    PLAN["🛠️ /tm-plan<br/>approach, design, API, mock, tests"]
+  end
+  BIZ -->|"requirements only"| ORDER
+  ORDER --> TECH
+  TECH -. "found a blocker or a too-big story" .-> ORDER
+  TECH -. "story unclear" .-> BIZ
+```
+
+| Layer | Skills | ✅ Contains | 🚫 Never contains |
+|---|---|---|---|
+| 🧑‍💼 Business | `/tm-prd`, `/tm-story` | Problem, users, success numbers, scope, behaviours, edge cases | APIs, schemas, frameworks, code, file paths |
+| 🧭 Order | `/tm-deps`, `/tm-analysis`, `/tm-next` | Blocked-by links, Priority, Effort, what to start | Story content, plans |
+| 🤖 Technical | `/tm-plan` | Approach, design, API contract, UI mock, test plan | Changes to the story, code in the repo |
+
+If you offer technical detail while writing a PRD or story, the skill keeps it out and
+tells you it belongs in `/tm-plan`.
+
+### 🗂️ One story, many plan documents
+
+A story is one GitHub issue. `/tm-plan` attaches a set of **artifacts** to it, so the
+issue stays short and each document does one job.
+
+```mermaid
+flowchart TD
+  ISSUE["📝 Story issue<br/>REG-001: Sign up with email and password<br/>business text only"]
+  ISSUE --> PLAN["🛠️ PLAN_REG-001.md<br/>steps, affected areas, risks, tests<br/>always"]
+  ISSUE --> DESIGN["🧩 DESIGN_sign-up.md<br/>data model, flow, trade-offs<br/>when the approach needs it"]
+  ISSUE --> API["🔌 API_REST.yaml<br/>request and reply contract<br/>when an interface changes"]
+  ISSUE --> MOCK["🖼️ MOCK_sign-up.html<br/>static page of the screen<br/>when there is a UI"]
+  ISSUE -.-> SUB["🔮 Sub-tasks<br/>future, not in the MVP"]
+  classDef future stroke-dasharray: 4 3,fill:#f3f4f6,stroke:#9ca3af,color:#6b7280
+  class SUB future
+```
+
+| Artifact | When | Format |
+|---|---|---|
+| `PLAN_<id>.md` | Always | Markdown |
+| `DESIGN_<name>.md` | Approach needs more than the plan should carry | Markdown |
+| `API_<name>.<ext>` | The story adds or changes an interface | `.yaml`, `.json`, `.rs`, … |
+| `MOCK_<name>.html` | The story has a user interface | One static, self-contained HTML page |
+
+🧪 **MVP scope:** one story, one plan, a few artifacts. No sub-tasks yet; we may add them
+per story later, and for now we keep it simple.
+
 ## 📦 Install
 
 **Claude Code** (2.1.275 or later):
