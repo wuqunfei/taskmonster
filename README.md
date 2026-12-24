@@ -281,8 +281,7 @@ plugins/taskmonster/                the plugin
 docs/skills-flow.md                 flow diagrams with updates and edge cases
 examples/user-registration/         worked example
 .github/workflows/                  CI, CodeQL and release pipelines
-pyproject.toml, uv.lock            uv dev dependencies and ruff config
-scripts/dev.sh                      local commands (lint, test, check)
+ruff.toml                           ruff config (run with uvx ruff)
 ```
 
 ## 🤝 Contributing
@@ -294,19 +293,17 @@ behaviour is in `plugins/taskmonster/tests/test-cases.md`.
 
 ### 🛠️ Develop locally
 
-Python tooling is managed with [uv](https://docs.astral.sh/uv/) (dev dependencies live in
-`pyproject.toml`, pinned in `uv.lock`). The plugin itself needs no Python packages.
+The plugin needs no Python packages, and the only dev tool is [ruff](https://github.com/astral-sh/ruff),
+run on demand with [uv](https://docs.astral.sh/uv/)'s `uvx` (nothing to install or lock):
 
 ```bash
-scripts/dev.sh setup    # uv sync: install ruff (+ the pre-commit hook if pre-commit is installed)
-scripts/dev.sh lint     # ruff check + ruff format --check
-scripts/dev.sh test     # unit tests for the Python script
-scripts/dev.sh check    # manifests, skill names, shared copies in sync, install.sh
-scripts/dev.sh all      # everything CI runs
-scripts/dev.sh format   # fix what ruff can fix
+uvx ruff check .                                           # lint
+uvx ruff format --check .                                  # format check (drop --check to fix)
+python3 -m unittest discover -s plugins/taskmonster/tests  # unit tests
+plugins/taskmonster/scripts/check.sh                       # manifests, skills, shared copies, install.sh
 ```
 
-Without the wrapper: `uv run ruff check .` and `uv run python -m unittest discover -s plugins/taskmonster/tests`.
+Ruff is configured in `ruff.toml`. These four commands are exactly what CI runs.
 
 ### 🤖 Pipelines (GitHub Actions)
 
@@ -319,7 +316,7 @@ Without the wrapper: `uv run ruff check .` and `uv run python -m unittest discov
 ### 🚀 Release a new version
 
 1. Bump `version` in both `plugins/taskmonster/.claude-plugin/plugin.json` and
-   `.claude-plugin/marketplace.json` (`scripts/dev.sh check` fails if they differ).
+   `.claude-plugin/marketplace.json` (`plugins/taskmonster/scripts/check.sh` fails if they differ).
 2. Commit and push to `main`, and wait for CI to pass.
 3. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
 

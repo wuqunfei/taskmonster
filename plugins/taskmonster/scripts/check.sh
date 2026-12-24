@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Repository consistency checks, shared by `scripts/dev.sh check` and CI.
+# Repository consistency checks, shared by `check.sh` and CI.
 #   - manifests are valid JSON and the plugin and marketplace versions agree
 #   - every skill folder has a SKILL.md whose name matches its folder
 #   - the copies of shared/ inside the skills are up to date

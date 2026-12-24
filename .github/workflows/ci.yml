@@ -19,27 +19,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: astral-sh/ruff-action@v3
         with:
-          enable-cache: true
-      - run: uv sync --locked
-      - name: ruff check
-        run: uv run ruff check . --output-format=github
-      - name: ruff format
-        run: uv run ruff format --check .
+          args: check --output-format=github
+      - uses: astral-sh/ruff-action@v3
+        with:
+          args: format --check
 
   test:
     name: Test (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04   # still ships Python 3.8, the minimum the script supports
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.8", "3.10", "3.12", "3.13"]   # 3.8 is the minimum the script supports
+        python: ["3.8", "3.10", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v10.4.2
-      - name: unit tests
-        run: uv run --python ${{ matrix.python }} --no-dev python -m unittest discover -s plugins/taskmonster/tests -v
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s plugins/taskmonster/tests -v
 
   consistency:
     name: Manifests, skills, shared copies, install

@@ -1,27 +1,12 @@
-# Dev tooling for the repository, managed with uv (https://docs.astral.sh/uv/).
-# The plugin itself has no Python dependencies and is not a Python package.
-[project]
-name = "taskmonster-dev"
-version = "0.0.0"
-description = "Development tooling for the taskmonster plugin"
-requires-python = ">=3.8"
-dependencies = []
-
-[dependency-groups]
-dev = ["ruff==0.17.8"]
-
-[tool.uv]
-package = false
-default-groups = ["dev"]
-
-[tool.ruff]
+# ruff settings (https://docs.astral.sh/ruff/). Run it with: uvx ruff check .
+required-version = ">=0.17"
 target-version = "py38"          # the bundled script supports Python 3.8+
 line-length = 100
 # The copies under skills/*/scripts are produced by scripts/sync-shared.sh.
 # Lint the source in shared/ only.
 extend-exclude = ["plugins/taskmonster/skills"]
 
-[tool.ruff.lint]
+[lint]
 select = [
   "E", "W",   # pycodestyle
   "F",        # pyflakes
@@ -33,7 +18,7 @@ select = [
   "C4",       # comprehensions
 ]
 
-[tool.ruff.lint.per-file-ignores]
+[lint.per-file-ignores]
 # The script shells out to the `gh` CLI on purpose, with fixed argument lists.
 "plugins/taskmonster/shared/tm_stories.py" = ["S603", "S607"]
 "plugins/taskmonster/tests/*.py" = ["S603"]
