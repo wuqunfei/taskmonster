@@ -1,0 +1,24 @@
+# Tooling config for the repository. The plugin itself has no Python dependencies.
+[tool.ruff]
+target-version = "py38"          # the bundled script supports Python 3.8+
+line-length = 100
+# The copies under skills/*/scripts are produced by scripts/sync-shared.sh.
+# Lint the source in shared/ only.
+extend-exclude = ["plugins/taskmonster/skills"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # isort
+  "B",        # bugbear
+  "UP",       # pyupgrade
+  "S",        # bandit-style security checks
+  "SIM",      # simplifications
+  "C4",       # comprehensions
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The script shells out to the `gh` CLI on purpose, with fixed argument lists.
+"plugins/taskmonster/shared/tm_stories.py" = ["S603", "S607"]
+"plugins/taskmonster/tests/*.py" = ["S603"]

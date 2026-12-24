@@ -1,0 +1,15 @@
+# Optional: `pip install pre-commit && pre-commit install`
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: sync-shared
+        name: skill copies of shared/ are in sync
+        entry: plugins/taskmonster/scripts/check.sh
+        language: system
+        pass_filenames: false
+        files: ^plugins/taskmonster/(shared|skills|install\.sh|\.claude-plugin)|^\.claude-plugin

@@ -12,7 +12,7 @@
       "description": "Project-management skills that take work from idea to PRD, user stories, dependencies, priority and effort, plans and a ready-to-start backlog on GitHub Issues.",
       "homepage": "https://github.com/wuqunfei/taskmonster",
       "license": "MIT",
-      "version": "0.4.0"
+      "version": "0.1.0"
     }
   ]
 }

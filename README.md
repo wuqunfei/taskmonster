@@ -9,6 +9,11 @@ and implementation plans, all stored on **GitHub Issues**.
 
 `Claude Code` · `Codex CLI` · `Kimi Code` · MIT licence
 
+[![CI](https://github.com/wuqunfei/taskmonster/actions/workflows/ci.yml/badge.svg)](https://github.com/wuqunfei/taskmonster/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/wuqunfei/taskmonster/actions/workflows/codeql.yml/badge.svg)](https://github.com/wuqunfei/taskmonster/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/v/release/wuqunfei/taskmonster)](https://github.com/wuqunfei/taskmonster/releases)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
 </div>
 
 ---
@@ -273,11 +278,13 @@ graph LR
 plugins/taskmonster/                the plugin
 ├── skills/tm-*/                    the seven skills
 ├── shared/                         single source of conventions, GitHub reference, script
-├── scripts/sync-shared.sh          copies shared/ into every skill
+├── scripts/                        sync-shared.sh (copy shared/ into skills), check.sh (CI checks)
 ├── install.sh                      Codex / Kimi / Claude installer
-└── tests/test-cases.md             test prompts per skill
+└── tests/                          unit tests and test prompts per skill
 docs/skills-flow.md                 flow diagrams with updates and edge cases
 examples/user-registration/         worked example
+.github/workflows/                  CI, CodeQL and release pipelines
+pyproject.toml, Makefile            ruff config and local commands
 ```
 
 ## 🤝 Contributing
@@ -286,6 +293,36 @@ Issues and pull requests are welcome. Edit files in `plugins/taskmonster/shared/
 `plugins/taskmonster/scripts/sync-shared.sh`, and never edit the copies inside the skill
 folders (each skill carries its own copy so it works when installed alone). Expected
 behaviour is in `plugins/taskmonster/tests/test-cases.md`.
+
+### 🛠️ Develop locally
+
+```bash
+make setup    # install ruff (and the pre-commit hook if pre-commit is installed)
+make lint     # ruff check + ruff format --check
+make test     # unit tests for the Python script
+make check    # manifests, skill names, shared copies in sync, install.sh
+make all      # everything CI runs
+make format   # fix what ruff can fix
+```
+
+### 🤖 Pipelines (GitHub Actions)
+
+| Workflow | Runs on | What it does |
+|---|---|---|
+| **CI** | push to `main`, pull requests | `ruff` lint and format check, unit tests on Python 3.8 to 3.13, `shellcheck`, manifest and skill checks, shared copies in sync, `install.sh` for every agent |
+| **CodeQL** | push, pull requests, weekly | Security analysis of the Python script and of the workflows (`security-extended` queries) |
+| **Release** | tag `v*` | Re-runs CI, checks the tag matches the plugin version, builds `taskmonster-vX.Y.Z.zip` with a checksum, publishes a GitHub release with generated notes |
+
+### 🚀 Release a new version
+
+1. Bump `version` in both `plugins/taskmonster/.claude-plugin/plugin.json` and
+   `.claude-plugin/marketplace.json` (`make check` fails if they differ).
+2. Commit and push to `main`, and wait for CI to pass.
+3. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
+
+The release job refuses a tag that does not match the plugin version. To rehearse
+without publishing, run **Release** by hand from the Actions tab: it builds the archive
+and attaches it to the run as a workflow artifact only.
 
 ## 📜 Licence
 

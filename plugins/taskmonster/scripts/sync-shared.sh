@@ -15,4 +15,4 @@ for skill in skills/*/; do
     chmod +x "$skill/scripts/tm_stories.py"
   fi
 done
-echo "Shared files synced into $(ls -d skills/*/ | wc -l) skills."
+echo "Shared files synced into $(ls -d skills/*/ | wc -l | tr -d ' ') skills."

@@ -1,0 +1,82 @@
+name: Release
+
+# Push a tag like v0.1.0 to publish a release.
+# Run it by hand (Actions tab > Release > Run workflow) for a dry run that builds the
+# archive and uploads it as a workflow artifact without publishing anything.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build archive
+    needs: checks
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the plugin version
+        id: version
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('plugins/taskmonster/.claude-plugin/plugin.json'))['version'])")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Plugin version: $version"
+
+      - name: Tag must match the plugin version
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Tag $TAG does not match plugin version $VERSION. Bump plugin.json and marketplace.json first."
+            exit 1
+          fi
+
+      - name: Package the plugin
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir dist
+          zip -r "dist/taskmonster-v${VERSION}.zip" plugins/taskmonster -x "*/__pycache__/*" "*.pyc" "*.DS_Store"
+          (cd dist && sha256sum "taskmonster-v${VERSION}.zip" > "taskmonster-v${VERSION}.zip.sha256")
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taskmonster-dist
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: taskmonster-dist
+          path: dist
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "$TAG" dist/* \
+            --title "taskmonster $TAG" \
+            --generate-notes \
+            --verify-tag

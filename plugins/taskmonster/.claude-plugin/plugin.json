@@ -1,6 +1,6 @@
 {
   "name": "taskmonster",
-  "version": "0.4.0",
+  "version": "0.1.0",
   "description": "Project-management skills that take work from idea to PRD, user stories, implementation plans and a prioritised, dependency-aware backlog on GitHub Issues.",
   "author": { "name": "Qunfei Wu", "url": "https://github.com/wuqunfei" },
   "homepage": "https://github.com/wuqunfei/taskmonster",

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:   # lets the release workflow reuse these checks
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - name: ruff check
+        run: ruff check . --output-format=github
+      - name: ruff format
+        run: ruff format --check .
+
+  test:
+    name: Test (Python ${{ matrix.python }})
+    runs-on: ubuntu-22.04   # still ships Python 3.8, the minimum the script supports
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s plugins/taskmonster/tests -v
+
+  consistency:
+    name: Manifests, skills, shared copies, install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck --severity=warning plugins/taskmonster/scripts/*.sh plugins/taskmonster/install.sh
+      - name: check.sh
+        run: plugins/taskmonster/scripts/check.sh
