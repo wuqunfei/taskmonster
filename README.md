@@ -2,12 +2,9 @@
 
 # 👹 taskmonster
 
-**From a rough idea to a ready-to-build backlog, without leaving your coding agent.**
+**The task monster for AI coding agents: eats ideas, spits out a prioritised, dependency-aware GitHub backlog.**
 
-Idea → PRD → stories → dependencies → plan in 6 commands. No new app, no copy-pasting between tools.
-
-Seven agent skills that turn an idea into a PRD, user stories, dependencies, priorities
-and implementation plans, all stored on **GitHub Issues**.
+From a rough idea to a ready-to-build backlog, without leaving your coding agent.
 
 `Claude Code` · `Codex CLI` · `Kimi Code` · MIT licence
 

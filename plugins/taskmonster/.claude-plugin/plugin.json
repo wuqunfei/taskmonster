@@ -1,7 +1,7 @@
 {
   "name": "taskmonster",
   "version": "0.1.0",
-  "description": "Project-management skills that take work from idea to PRD, user stories, implementation plans and a prioritised, dependency-aware backlog on GitHub Issues.",
+  "description": "The task monster for AI coding agents: eats ideas, spits out a prioritised, dependency-aware GitHub backlog.",
   "author": { "name": "Qunfei Wu", "url": "https://github.com/wuqunfei" },
   "homepage": "https://github.com/wuqunfei/taskmonster",
   "repository": "https://github.com/wuqunfei/taskmonster",
