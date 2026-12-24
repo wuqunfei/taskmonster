@@ -4,6 +4,8 @@
 
 **From a rough idea to a ready-to-build backlog, without leaving your coding agent.**
 
+Idea → PRD → stories → dependencies → plan in 6 commands. No new app, no copy-pasting between tools.
+
 Seven agent skills that turn an idea into a PRD, user stories, dependencies, priorities
 and implementation plans, all stored on **GitHub Issues**.
 
